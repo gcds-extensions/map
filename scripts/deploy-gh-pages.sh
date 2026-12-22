@@ -77,11 +77,19 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
   error "Working tree is not clean. Commit or stash changes first."
 fi
 
-# Verify gh-pages branch exists locally
+# Verify gh-pages branch exists locally, creating it from upstream's, or as a
+# new orphan branch with an empty commit (replaced by the amend in Phase 5) if
+# upstream has none
 if ! git show-ref --verify --quiet refs/heads/gh-pages; then
-  info "Local gh-pages branch not found. Creating from upstream/gh-pages..."
-  git fetch upstream gh-pages
-  git branch gh-pages upstream/gh-pages
+  if git ls-remote --exit-code --heads upstream gh-pages >/dev/null; then
+    info "Local gh-pages branch not found. Creating from upstream/gh-pages..."
+    git fetch upstream gh-pages
+    git branch gh-pages upstream/gh-pages
+  else
+    info "No gh-pages branch on upstream. Creating a new orphan gh-pages branch..."
+    EMPTY_TREE="$(git hash-object -t tree /dev/null)"
+    git branch gh-pages "$(git commit-tree "$EMPTY_TREE" -m "Initialize gh-pages")"
+  fi
 fi
 
 info "Preflight checks passed."

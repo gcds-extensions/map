@@ -33,7 +33,8 @@ site, and assembles them into the `docs/` folder of the `gh-pages` branch, which
 a single commit before offering to force-push it to the upstream remote. GitHub Pages publishes
 that folder at `https://<org>.github.io/<repo>/`, so the script builds the site with
 `PATH_PREFIX=/<repo>`, the name of the upstream remote's repository; set `PATH_PREFIX` to override
-it.
+it. If neither the local repository nor the upstream remote has a `gh-pages` branch, the script
+creates it, as a new orphan branch; GitHub Pages must then be set to publish its `/docs` folder.
 
 ## Building with a path prefix
 
