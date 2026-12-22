@@ -1,0 +1,1 @@
+import{G as o,d as s}from"./p-C3LKmWe8.js";const m=o,p=s;export{m as GcdsNavGroup,p as defineCustomElement}

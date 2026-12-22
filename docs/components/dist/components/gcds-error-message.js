@@ -1,0 +1,1 @@
+import{G as a,d as o}from"./p-DaaFqEA1.js";const s=a,p=o;export{s as GcdsErrorMessage,p as defineCustomElement}

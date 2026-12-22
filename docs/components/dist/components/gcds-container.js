@@ -1,0 +1,1 @@
+import{G as o,d as p}from"./p-ypHiouBZ.js";const s=o,r=p;export{s as GcdsContainer,r as defineCustomElement}

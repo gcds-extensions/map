@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5TBZBZVVK8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5TBZBZVVK8');
+    </script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Cartes - données - Système de design GC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- GCDS CSS Shortcuts -->
+    <link rel="stylesheet" href="/map/gcds-css-shortcuts.min.css" />
+
+    <!-- Prism -->
+    <link rel="stylesheet" href="/map/styles/prism.css">
+    <script src="/map/scripts/prism.min.js"></script>
+
+    <link rel="stylesheet" href="/map/styles/style.css">
+    <script src="/map/scripts/code-showcase.js"></script>
+    <script src="/map/scripts/code-copy.js"></script>
+    <script src="/map/scripts/component-preview.js"></script>
+    <script src="/map/scripts/general.js"></script>
+    
+    <link rel="icon" type="image/x-icon" sizes="96x96" href="/map/favicon.ico">
+
+    <!-- GC Design System  Components-->
+    <link rel="stylesheet" href="/map/components/dist/gcds/gcds.css">
+    <script type="module" src="/map/components/dist/gcds/gcds.esm.js"></script>
+    
+    <script type="module" src="/map/components/gcds-ext-map/dist/gcds-ext-map/gcds-ext-map.esm.js"></script>
+    
+    
+    <link rel="stylesheet" href="/map/styles/mapmlify.css">
+    <script type="module" src="/map/scripts/mapmlify/main.js"></script>
+    
+    
+    <script src="/map/scripts/geolocator-api-handler.js"></script>
+    
+
+    <!-- Pagefind -->
+    <script src="/map/pagefind/pagefind.js" type="module"></script>
+    <script src="/map/scripts/search.js" type="module"></script>
+  </head>
+  <body>
+    
+
+
+  
+  
+    
+    
+      
+      
+    
+      
+      
+
+        
+
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+  
+
+  
+  
+
+
+
+
+<gcds-header
+  lang="fr"
+  skip-to-href="#mc"
+  lang-href='/map/en/components/map/layer/data/'
+>
+  
+
+  <gcds-breadcrumbs lang="fr" slot="breadcrumb">
+    
+      <gcds-breadcrumbs-item href=/map/fr>
+        Extension cartographique du Système de design GC
+      </gcds-breadcrumbs-item>
+
+      
+
+      
+      
+        
+          <gcds-breadcrumbs-item href=/map/fr/>
+            Accueil
+          </gcds-breadcrumbs-item>
+        
+      
+        
+          <gcds-breadcrumbs-item href=/map/fr/composants/map/couche/>
+            Couche
+          </gcds-breadcrumbs-item>
+        
+      
+    
+  </gcds-breadcrumbs>
+
+  
+<gcds-search search-id="search" slot="search" placeholder="Extension cartographique" action="/map/fr/recherche/" data-placeholder-long="Extension cartographique" data-placeholder-short="Carte">
+</gcds-search>
+
+
+</gcds-header>
+    <div class="content-wrapper">
+      <gcds-grid columns="minmax(0, 1fr)" columns-desktop="320px minmax(0, 1fr)" tag="div" container="xl" alignment="center" class="xl:px-0 sm:px-600 px-225 general-layout">
+        
+
+
+
+
+
+
+
+
+<gcds-side-nav label="Extension cartographique du Système de design GC" class="side-nav lg:position-sticky box-border overflow-x-visible align-self-start px-75">
+  <gcds-nav-link slot="home" href="/map/fr">Extension cartographique du Système de design GC</gcds-nav-link>
+  <gcds-nav-link href="/map/fr/comment-installer" >Comment installer</gcds-nav-link>
+
+  
+  
+  <gcds-nav-group
+    menu-label="Composants de carte"
+    open-trigger="Composants de carte"
+    
+    open
+  
+  >
+  
+  <gcds-nav-link
+    href="/map/fr/composants/map/"
+    
+  >
+    Carte
+  </gcds-nav-link>
+
+  
+  <gcds-nav-link
+    href="/map/fr/composants/map/couche/"
+    
+  >
+    Couche
+  </gcds-nav-link>
+</gcds-nav-group>
+
+  
+
+  <gcds-nav-link href="/map/fr/contactez" >Nous contacter</gcds-nav-link>
+</gcds-side-nav>
+        <main id="mc" class="general-layout" data-pagefind-body>
+          
+  
+    <!-- NOTE: couche.json required to make the loadGcdsMap front matter variable accessible to the layout template.  -->
+<style>
+gcds-ext-map {
+  width: 100%;
+  height: 350px;
+}
+</style>
+<h1 id="couche-brmaplayer">Couche <br><code>&lt;map-layer&gt;</code></h1>
+<ul class="d-flex flex-wrap gap-300">
+ <li class="github-link">
+<gcds-link external href="https://github.com/gcds-extensions/map/tree/main/src/components/map-layer">GitHub</gcds-link>
+</li>
+</ul>
+<p>Les données ou le contenu d'une carte Web sont organisés en couches et sont ajoutés au composant <code>&lt;gcds-ext-map&gt;</code> sous forme d'un ou plusieurs éléments enfants <code>&lt;map-layer&gt;</code>. Chaque couche est rendue par-dessus la couche précédente. Souvent, une carte est composée d'une couche de « carte de base » et d'une ou plusieurs couches thématiques.</p>
+<div class="my-600 b-sm b-default component-preview">
+<p class="container-full font-semibold px-225 py-150 bb-sm b-default bg-light">
+Aperçu du composant <code>&lt;map-layer&gt;</code>
+</p>
+<div class="px-225 py-300">
+<gcds-ext-map lat="62.1326" lon="-91.0" zoom="2" projection="CBMTILE" controls controlslist="search geolocation static" static>
+  <map-caption>Une carte qui démontre comment les couches sont utilisées par le composant gcds-ext-map</map-caption>
+  <map-layer checked>
+    <map-title>La carte de base du Canada - transport</map-title>
+    <map-link rel="license" href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada" title="Licence du gouvernement ouvert – Canada"></map-link>
+    <map-link rel="suggestions" tref="https://geolocator.api.geo.ca/?q={searchTerms}&lang=fr&keys=geonames"></map-link>
+    <map-link rel="search" tref="https://geolocator.api.geo.ca/?q={searchTerms}&lang=fr&keys=geonames"></map-link>
+    <map-extent units="CBMTILE" checked hidden>
+      <map-input name="z" type="zoom" value="22" min="0" max="22"></map-input>
+      <map-input name="txmin" type="location" units="tilematrix" position="top-left" axis="easting" min="-3262924.7" max="3823954.0"></map-input>
+      <map-input name="tymin" type="location" units="tilematrix" position="bottom-left" axis="northing" min="-1554977.6" max="4046262.8"></map-input>
+      <map-input name="txmax" type="location" units="tilematrix" position="top-right" axis="easting" min="-3262924.7" max="3823954.0"></map-input>
+      <map-input name="tymax" type="location" units="tilematrix" position="top-left" axis="northing" min="-1554977.6" max="4046262.8"></map-input>
+      <map-link rel="tile" tref="https://geogratis.gc.ca/cartes/CBCT?SERVICE=WMS&VERSION=1.1.1&SRS=EPSG:3978&LAYERS=CBCT&BBOX={txmin},{tymin},{txmax},{tymax}&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=TRUE&WIDTH=256&HEIGHT=256&STYLES=&m4h=t"></map-link>
+    </map-extent>
+  </map-layer>
+  <map-layer label="Test Layer"  src="/map/components/gcds-ext-map/dist/gcds-ext-map/assets/mapml/en/cbmtile/current_conditions"  checked></map-layer>
+</gcds-ext-map>
+</div>
+</div>
+
+    <nav class="tabs mb-300" aria-label="Onglet de consignes">
+      <ul>
+        
+          
+        
+          
+            <li class="tab">
+              <a href="/map/fr/composants/map/couche/" >
+                Cas d&#39;utilisation
+              </a>
+            </li>
+          
+        
+          
+            <li class="tab">
+              <a href="/map/fr/composants/map/couche/design/" >
+                Design
+              </a>
+            </li>
+          
+        
+          
+            <li class="tab">
+              <a href="/map/fr/composants/map/couche/code/" >
+                Code
+              </a>
+            </li>
+          
+        
+          
+            <li class="tab">
+              <a href="/map/fr/composants/map/couche/donnees/" aria-current=page>
+                Données
+              </a>
+            </li>
+          
+        
+          
+        
+          
+        
+      </ul>
+    </nav>
+  
+
+  <h2 id="obtenir-des-donnees-pour-votre-carte">Obtenir des données pour votre carte</h2>
+<p>Utilisez l'outil ci-dessous pour obtenir des informations cartographiques faisant autorité à partir des services de l'Infrastructure canadienne de données géospatiales (ICDG), y compris : les services Web Map Service (WMS), Web Map Tile Service (WMTS) et les couches MapServer et TileServer de l'API REST ESRI. Saisissez, collez ou sélectionnez une URL de « capacités » dans la liste, puis cliquez sur <strong>Charger le service</strong>. Modifiez la vue cartographique de n'importe quelle couche à l'aide des contrôles fournis, puis copiez le code représentant l'état de la carte que vous voyez dans vos propres applications.</p>
+<div class="mapmlify-app" data-capabilities-url="/map/scripts/mapmlify/capabilities.fr.txt">
+  <section class="input-section">
+    <div class="input-row">
+      <gcds-input
+        id="wms-url"
+        input-id="wms-url-input"
+        name="wms-url"
+        label="URL de capacités WMS/WMTS/ESRI :"
+        type="url"
+        hint="Saisissez, collez ou sélectionnez dans la liste"
+      ></gcds-input>
+      <gcds-button id="load-btn" button-id="load-btn-id" button-type="button" button-role="primary">Charger le service</gcds-button>
+    </div>
+    <div class="button-group">
+      <input type="file" id="file-input" accept=".xml,text/xml,application/xml" style="display: none;" />
+      <gcds-button id="load-file-btn" button-id="load-file-btn-id" button-type="button" button-role="secondary" style="display: none;">Charger à partir d'un fichier</gcds-button>
+    </div>
+    <div id="notice-container"></div>
+  </section>
+  <section id="service-info" class="service-info hidden">
+    <h2>Information sur le service</h2>
+    <div id="service-details"></div>
+  </section>
+</div>
+
+
+  <section data-pagefind-ignore class="my-600 bt-sm b-dark ">
+  <h2>Aidez-nous à nous améliorer</h2>
+  <p>Vous avez des questions ou des demandes?  S&#39;impliquer sur GitHub.</p>
+
+  
+  <p>
+    Quelque chose ne va pas? Signalez-le sur GitHub en créant un <gcds-link href='https://docs.github.com/fr/get-started/start-your-journey/creating-an-account-on-github' external>compte</gcds-link>. Vous pourrez accéder aux réponses de l'équipe, suivre les progrès réalisés concernant votre problèmes et voir les problèmes signalés par d'autres personnes.
+  </p>
+  
+
+  <gcds-button
+    type="link"
+    button-role="secondary"
+    href="https://github.com/gcds-extensions/map/issues"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Signaler un problème sur GitHub
+  </gcds-button>
+</section>
+
+
+
+          <gcds-date-modified class="mb-300">
+            2026-12-15
+          </gcds-date-modified>
+        </main>
+      </gcds-grid>
+
+    <gcds-footer
+  display="full"
+  lang="fr"
+  contextual-heading="Composants de l’extension cartographique du Système de design GC"
+  contextual-links='{ "Contactez-nous": "/map/fr/contactez" }'
+  sub-links='{ "Médias sociaux": "https://www.canada.ca/fr/sociaux.html", "Applications mobiles": "https://www.canada.ca/fr/mobile.html", "À propos de Canada.ca": "https://www.canada.ca/fr/gouvernement/a-propos-canada-ca.html", "Conditions d&#39;utilisation": "https://systeme-design.canada.ca/fr/conditions-dutilisation/", "Confidentialité": "https://systeme-design.canada.ca/fr/avis-de-confidentialite/" }'
+></gcds-footer>
+
+    </div>
+
+    <script>function showTooltip(o,e){o.trigger.className.includes("tooltipped")||(o.trigger.children[0].className="tooltipped tooltipped-s",o.trigger.children[0].ariaLabel=e)}window.addEventListener("load",()=>{var o=new ClipboardJS(".code-copy");o.on("success",o=>showTooltip(o,"Copied!")),o.on("error",o=>showTooltip(o,"Failed..."))});</script>
+<script async src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{G as s,d as o}from"./p-CiKsFDYi.js";const i=s,p=o;export{i as GcdsSelect,p as defineCustomElement}

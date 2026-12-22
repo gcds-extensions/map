@@ -1,0 +1,1 @@
+import{G as s,d as o}from"./p-DKOfsGMf.js";const f=s,p=o;export{f as GcdsBreadcrumbsItem,p as defineCustomElement}

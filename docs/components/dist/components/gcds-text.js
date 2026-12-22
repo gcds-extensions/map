@@ -1,0 +1,1 @@
+import{G as o,d as r}from"./p-Dr7JJzle.js";const s=o,p=r;export{s as GcdsText,p as defineCustomElement}
