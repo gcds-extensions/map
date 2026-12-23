@@ -13,6 +13,7 @@
  */
 import { Component, Element } from '@stencil/core';
 import { isMapElement } from '../utils/mapml/mapElement.js';
+import { Util } from '../utils/mapml/Util.js';
 
 /* 
 implemented for both mapml-viewer and web-map; however web-map does not focus on map element in the browser resulting in NVDA 
@@ -33,12 +34,10 @@ export class MapCaption {
     ) {
       // Wait a tick for Stencil to finish rendering/hydrating the element's content
       setTimeout(() => {
-        // Only the first map-caption child should manage the aria-label
-        const firstMapCaption = this.el.parentElement.querySelector('map-caption');
-        const isFirstCaption = firstMapCaption === (this.el as any);
-        
-        if (!isFirstCaption) {
-          // Not the first caption, don't set up observer or aria-label
+        // Only the map's caption should manage the aria-label: the first, or
+        // of several in different languages, the one in the map's language
+        if (Util.mapCaption(this.el.parentElement) !== this.el) {
+          // Not the map's caption, don't set up observer or aria-label
           return;
         }
         
