@@ -116,6 +116,9 @@ export class GcdsMapLayer {
   _propertiesGroupAnatomy: any;
   disabled: boolean = false;
   _fetchError: boolean = false;
+  // set when the layer is left out of its map for its language
+  // (connectedCallback), until it disconnects
+  _languageExcluded?: boolean;
   // the layer registry is a semi-private Map stored on each map-link and map-layer element
   // structured as follows: position -> {layer: layerInstance, count: number}
   // where layer is either a MapTileLayer or a MapFeatureLayer, 
@@ -125,6 +128,8 @@ export class GcdsMapLayer {
   // Watchers for attribute changes - these automatically don't fire during initial load
   @Watch('src')
   srcChanged(newValue: string, oldValue: string) {
+    // a layer left out for its language stays out (connectedCallback)
+    if (this._languageExcluded) return;
     if (oldValue !== newValue) {
       this._onRemove();
       if (this.el.isConnected) {
@@ -237,6 +242,7 @@ export class GcdsMapLayer {
       : null;
   }
   private _registerMediaQuery(mq: string) {
+    if (this._languageExcluded) return;
     if (!this._changeHandler) {
       this._changeHandler = () => {
         this._onRemove();
@@ -299,6 +305,7 @@ export class GcdsMapLayer {
     // removed from the map and the layer control
     if (this.el.hasAttribute('data-moving')) return;
     this._onRemove();
+    delete this._languageExcluded;
 
     if (this._mql) {
       if (this._changeHandler) {
@@ -455,6 +462,15 @@ export class GcdsMapLayer {
       .whenReady()
       .then(() => {
         doRemove();
+        // Of the viewer's layers in different languages (srclang, or an
+        // inline layer's own lang), only those in the one that suits the
+        // map's are used: chosen as the layer connects, once all the
+        // page's layers have, and for good. Before media, which only
+        // applies to a layer that is used. MapML.js layer.js.
+        if (Util.isLayerLanguageExcluded(this.el, this.getMapEl())) {
+          this._languageExcluded = true;
+          return;
+        }
         if (mq) {
           registerMediaQuery(mq);
         } else {
@@ -471,6 +487,7 @@ export class GcdsMapLayer {
   }
 
   private _onAdd() {
+    if (this._languageExcluded) return;
     // The layer can be removed and added again while its content loads, e.g.
     // by a projection change, which re-attaches every layer. The first load
     // must then stop, or both would graft the layer's document.
@@ -725,7 +742,8 @@ export class GcdsMapLayer {
 
   // Load the rel=alternate document in the language that best suits the
   // viewer's, if the content isn't in it. The content's language is that of
-  // the alternate that links to it or, inline, the layer's lang attribute.
+  // the alternate that links to it, else the layer's srclang or, inline, its
+  // lang attribute.
   private _selectAlternateLanguage(
     mapml: ParentNode,
     mapProjection: string,
@@ -746,7 +764,7 @@ export class GcdsMapLayer {
     const contentLang = self
       ? self.getAttribute('hreflang')
       : this.src
-        ? null
+        ? this.el.getAttribute('srclang') || null
         : this.el.getAttribute('lang');
     // fall back on x-default or English, but not on just any language
     const lang = Util.selectHreflang(
@@ -1298,7 +1316,10 @@ export class GcdsMapLayer {
   async whenReady(): Promise<void> {
     return new Promise<void>((resolve, reject) => {
       let interval: any, failureTimer: any;
-      if (
+      const self = this;
+      if (this._languageExcluded) {
+        reject("Layer not in the map's language");
+      } else if (
         (this.el as any)._layer &&
         this._layerControlHTML &&
         (!this.src || this.el.shadowRoot?.childNodes.length)
@@ -1323,6 +1344,10 @@ export class GcdsMapLayer {
           clearInterval(interval);
           clearTimeout(failureTimer);
           reject('Error fetching layer content');
+        } else if (self._languageExcluded) {
+          clearInterval(interval);
+          clearTimeout(failureTimer);
+          reject("Layer not in the map's language");
         }
       }
       
