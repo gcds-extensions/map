@@ -786,6 +786,8 @@ export class GcdsMapLayer {
     
     const frag = document.createDocumentFragment();
     const elements = mapml.querySelectorAll('map-head > *, map-body > *');
+    // the language of the content, which leaves its <mapml-> element behind
+    (this.el as any)._remoteLang = mapml.getAttribute('lang');
     
     // Find or create a map-base element to store the source document's base URL
     let mapBase = Array.from(elements).find(el => (el as any).nodeName === 'MAP-BASE') as HTMLElement;
