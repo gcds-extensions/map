@@ -1029,6 +1029,18 @@ export default function() {
       configurable: true,
       enumerable: true
     });
+    // srclang, as MapML.js's layer.js: the language of the document at src,
+    // reflecting the attribute ('' without it).
+    Object.defineProperty(MapLayerElement.prototype, 'srclang', {
+      get() {
+        return this.getAttribute('srclang') ?? '';
+      },
+      set(val) {
+        this.setAttribute('srclang', val);
+      },
+      configurable: true,
+      enumerable: true
+    });
   });
 
   // <map-link>'s type property, as MapML.js's map-link.js: the type
