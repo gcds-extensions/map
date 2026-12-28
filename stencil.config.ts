@@ -66,12 +66,24 @@ export const config: Config = {
           dest: 'test/map-layer/events'
         },
         {
+          src: 'components/map-layer/test/srclang/*.mapml',
+          dest: 'test/map-layer/srclang'
+        },
+        {
+          src: 'components/map-layer/test/title-lang/*.mapml',
+          dest: 'test/map-layer/title-lang'
+        },
+        {
           src: 'components/map-extent/test/*.{html,mapml,css}',
           dest: 'test/map-extent'
         },
         {
           src: 'components/map-feature/test/*.{html,mapml,css}',
           dest: 'test/map-feature'
+        },
+        {
+          src: 'components/map-feature/test/featurecaption-lang/*.mapml',
+          dest: 'test/map-feature/featurecaption-lang'
         },
         {
           src: 'components/map-tile/test/*.{html,mapml,css}',
@@ -84,6 +96,10 @@ export const config: Config = {
         {
           src: 'components/map-link/test/*.{html,mapml,css,js}',
           dest: 'test/map-link'
+        },
+        {
+          src: 'components/map-link/test/hreflang/*.mapml',
+          dest: 'test/map-link/hreflang'
         },
         {
           src: 'components/map-input/test/*.{html,mapml,css}',
@@ -161,12 +177,24 @@ export const config: Config = {
           dest: 'test/map-layer/events'
         },
         {
+          src: 'components/map-layer/test/srclang/*.mapml',
+          dest: 'test/map-layer/srclang'
+        },
+        {
+          src: 'components/map-layer/test/title-lang/*.mapml',
+          dest: 'test/map-layer/title-lang'
+        },
+        {
           src: 'components/map-extent/test/*.{html,mapml,css}',
           dest: 'test/map-extent'
         },
         {
           src: 'components/map-feature/test/*.{html,mapml,css}',
           dest: 'test/map-feature'
+        },
+        {
+          src: 'components/map-feature/test/featurecaption-lang/*.mapml',
+          dest: 'test/map-feature/featurecaption-lang'
         },
         {
           src: 'components/map-tile/test/*.{html,mapml,css}',
@@ -179,6 +207,10 @@ export const config: Config = {
         {
           src: 'components/map-link/test/*.{html,mapml,css,js}',
           dest: 'test/map-link'
+        },
+        {
+          src: 'components/map-link/test/hreflang/*.mapml',
+          dest: 'test/map-link/hreflang'
         },
         {
           src: 'components/map-input/test/*.{html,mapml,css}',

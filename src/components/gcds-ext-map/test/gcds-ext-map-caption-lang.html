@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>gcds-ext-map-caption-lang.html</title>
+    <script>
+      // ?locale=xx: the browser's language, given as mapml-extension gives
+      // it, in the locale of a <map-options>, before the viewers connect.
+      const locale = new URLSearchParams(location.search).get('locale');
+      if (locale) {
+        const options = document.createElement('map-options');
+        options.textContent = JSON.stringify({ locale: { lang: locale } });
+        document.head.appendChild(options);
+      }
+    </script>
+    <script type="module" src="/build/gcds-ext-map.esm.js"></script>
+  </head>
+  <body>
+    <!-- For gcds-ext-map-caption-lang.e2e.ts: a map with <map-caption>s
+         in different languages. The page is in English; ?lang=xx gives the
+         map another language. -->
+    <gcds-ext-map projection="OSMTILE" zoom="2" lat="30" lon="0" width="400" height="300">
+      <map-caption lang="en">Canada's capitals</map-caption>
+      <map-caption lang="fr">Les capitales du Canada</map-caption>
+      <map-caption lang="es">Las capitales de Canadá</map-caption>
+    </gcds-ext-map>
+    <script>
+      // ?lang=xx: the map's lang
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) document.querySelector('gcds-ext-map').setAttribute('lang', lang);
+    </script>
+  </body>
+</html>

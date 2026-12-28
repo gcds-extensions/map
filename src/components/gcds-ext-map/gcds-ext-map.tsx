@@ -518,11 +518,12 @@ export class GcdsExtMap {
         this._toggleStatic();
 
         /*
-      1. only deletes aria-label when the last (only remaining) map caption is removed
+      1. only deletes aria-label when the map caption that set it (Util.mapCaption:
+         of several in different languages, the one in the map's) is removed
       2. only deletes aria-label if the aria-label was defined by the map caption element itself
       */
 
-        let mapcaption = this.el.querySelector('map-caption');
+        let mapcaption = Util.mapCaption(this.el);
 
         if (mapcaption !== null) {
           // <map-caption> is lazily loaded, and sets the aria-label a tick
@@ -536,8 +537,7 @@ export class GcdsExtMap {
 
             if (ariaupdate === mapcaption.innerHTML) {
               this.mapCaptionObserver = new MutationObserver((_m) => {
-                let mapcaptionupdate = this.el.querySelector('map-caption');
-                if (mapcaptionupdate !== mapcaption) {
+                if (mapcaption.parentNode !== this.el) {
                   this.el.removeAttribute('aria-label');
                 }
               });
@@ -615,7 +615,7 @@ export class GcdsExtMap {
     // (https://github.com/Leaflet/Leaflet/issues/7193).
     // Use the map-caption text when present so multiple maps on a page have
     // unique landmark names (fixes axe landmark-unique).
-    const mapCaption = this.el.querySelector('map-caption');
+    const mapCaption = Util.mapCaption(this.el);
     const regionLabel =
       mapCaption && mapCaption.textContent.trim()
         ? mapCaption.textContent.trim()
